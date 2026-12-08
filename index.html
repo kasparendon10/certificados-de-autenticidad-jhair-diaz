@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imprimir certificados · uso interno</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barra no-print">
+    <div><h1>Certificados de autenticidad</h1><p id="msg">Cargando certificados…</p></div>
+    <div class="acciones">
+      <label>Certificado <select id="sel"></select></label>
+      <label class="chk"><input type="checkbox" id="todos"> Mostrar todos</label>
+      <button id="imp" type="button">Imprimir / Guardar PDF</button>
+      <button id="svg" type="button">Descargar QR (SVG)</button>
+      <button id="png" type="button">Descargar QR (PNG)</button>
+      <button id="todosqr" type="button">Todos los QR (SVG)</button>
+    </div>
+  </header>
+  <div id="aviso" class="aviso no-print" hidden></div>
+  <main id="hojas"></main>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* styles.css · Pantalla de trabajo + hojas listas para imprimir (A4) */
+:root{--papel:#F6F2E9;--tinta:#2A2724;--suave:#6a645b;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);color:var(--tinta);background:#d9d3c7}
+.barra{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:.9rem 1.4rem;background:#1E1C1A;color:#F7F4EE}
+.barra h1{font:600 1.1rem var(--sans)}.barra p{font-size:.8rem;color:#b9b1a4}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.85rem}
+.acciones select{max-width:260px;padding:.45rem .6rem;border-radius:8px;border:0;font:inherit}
+.acciones button{border:0;border-radius:999px;padding:.55rem 1.1rem;background:#B8863B;color:#1E1C1A;font:600 .85rem var(--sans);cursor:pointer}
+.acciones button:hover{background:#cc9a4a}
+.aviso{padding:.8rem 1.4rem;font-size:.88rem;background:#fff1c2;color:#6b4e00;border-bottom:1px solid #e6cf85}
+.aviso.mal{background:#f7d9d2;color:#7a2a17}
+#hojas{padding:1.5rem;overflow:auto}
+
+/* ----- Hoja A4 ----- */
+.hoja{position:relative;width:210mm;height:297mm;margin:0 auto 10mm;padding:22mm 20mm;background:var(--papel);box-shadow:0 8px 30px rgba(0,0,0,.2);overflow:hidden;break-after:page}
+.hoja h2{font:400 8.6mm/1.1 var(--sans);letter-spacing:.01em;text-transform:uppercase}
+.sello{display:block;object-fit:contain}
+.sello-fb{display:grid;place-items:center;border:1.2mm double #bdb5a6;border-radius:50%;color:#bdb5a6;font:300 16mm var(--sans)}
+
+/* Portada */
+.portada{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.portada .sello,.portada .sello-fb{width:60mm;height:60mm;margin-bottom:42mm}
+.portada h2{font-size:7.4mm;margin-bottom:3mm}
+.portada p{font-size:5mm;text-transform:uppercase;color:var(--suave);font-weight:300}
+
+/* Datos */
+.datos h2{margin-bottom:14mm}
+.cuerpo{display:grid;grid-template-columns:62mm 1fr;gap:12mm;align-items:start}
+.obra img{display:block;width:100%;height:auto;border-radius:1mm}
+.qr{margin-top:6mm;width:42mm;text-align:center}
+.qr svg{display:block;width:34mm;height:34mm;margin:0 auto}
+.qr small{display:block;font-size:2.8mm;line-height:1.3;color:var(--suave);word-break:break-all;margin-top:1.5mm}
+.qr b{display:block;font-size:3mm;font-weight:500;margin-bottom:1mm}
+.lista{list-style:none;padding:0;display:grid;gap:3.6mm;font-size:4.6mm;line-height:1.3}
+.lista li::before{content:"• ";}
+.lista span{font-weight:300}
+.pie{position:absolute;left:20mm;right:20mm;bottom:20mm;display:flex;justify-content:space-between;align-items:flex-end}
+.pie .sello,.pie .sello-fb{width:46mm;height:46mm}
+.pie .sello-fb{font-size:11mm}
+.firma{width:60mm;text-align:center;padding-top:22mm}   /* el espacio de arriba es para la firma a mano */
+.firma div{border-top:.3mm solid var(--tinta);padding-top:1.5mm;font-size:3.8mm;font-weight:300}
+
+/* Reverso */
+.reverso h3{font:500 5.2mm var(--sans);text-transform:uppercase;margin:0 0 5mm}
+.reverso p{font-size:3.9mm;line-height:1.55;margin-bottom:3.5mm;font-weight:300}
+.reverso .bloque{margin-bottom:9mm}
+.reverso .legal h3{text-align:center}
+.reverso .legal p{font-size:3.3mm;font-weight:400}
+.reverso ul{padding-left:5mm;font-size:3.8mm;font-weight:300;line-height:1.5}
+
+/* ----- Impresión: sin fondo (se imprime sobre el papel real) ----- */
+@page{size:A4;margin:0}
+@media print{
+  .no-print{display:none!important}
+  body{background:none}
+  #hojas{padding:0;overflow:visible}
+  .hoja{margin:0;box-shadow:none;background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
